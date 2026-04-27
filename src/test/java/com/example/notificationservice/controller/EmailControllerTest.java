@@ -30,13 +30,13 @@ class EmailControllerTest {
     void sendEmail_shouldSendRealEmail() throws Exception {
         String json = """
                 {
-                    "to": "test@example.com",
-                    "subject": "Test Subject",
-                    "message": "Test Message"
+                    "to": "asdh@gmail.com",
+                    "subject": "заголовок",
+                    "message": "привет"
                 }
                 """;
 
-        mockMvc.perform(post("/api/notifications/email")
+        mockMvc.perform(post("/emails")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isOk());
@@ -48,13 +48,13 @@ class EmailControllerTest {
     void sendEmail_withInvalidEmail_shouldReturnBadRequest() throws Exception {
         String json = """
                 {
-                    "to": "invalid",
-                    "subject": "Test",
-                    "message": "Hello"
+                    "to": "неверно",
+                    "subject": "тест",
+                    "message": "привет"
                 }
                 """;
 
-        mockMvc.perform(post("/api/notifications/email")
+        mockMvc.perform(post("/emails")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest());
