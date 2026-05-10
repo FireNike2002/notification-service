@@ -20,7 +20,7 @@ public class UserEventListener {
         this.emailService = emailService;
     }
 
-    @KafkaListener(topics = "user-events", groupId = "notification-service")
+    @KafkaListener(topics = "user-events-v2", groupId = "notification-service")
     public void handle(UserEvent event) {
 
         log.info("Выбранное действие {}", event);
